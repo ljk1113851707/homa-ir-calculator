@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>HOMA-IR计算器</title>
+
+<style>
+body {
+  font-family: Arial;
+  max-width: 400px;
+  margin: 50px auto;
+}
+
+input, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+.result {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>胰岛素抵抗计算器</h2>
+
+<label>空腹胰岛素 FINS (μU/mL)</label>
+<input type="number" id="fins">
+
+<label>空腹血糖 Glu (mmol/L)</label>
+<input type="number" id="glu">
+
+<button onclick="calculate()">计算</button>
+
+<div class="result" id="result"></div>
+
+<script>
+function calculate() {
+
+    let fins = parseFloat(document.getElementById("fins").value);
+    let glu = parseFloat(document.getElementById("glu").value);
+
+    if (isNaN(fins) || isNaN(glu)) {
+        document.getElementById("result").innerHTML = "请输入有效数值";
+        return;
+    }
+
+    let homa = fins * glu / 22.5;
+
+    let level = "";
+    let color = "";
+    let advice = "";
+
+    if (homa > 2.9) {
+        level = "严重胰岛素抵抗";
+        color = "red";
+        advice = "建议尽快进行医学干预与生活方式调整";
+    } 
+    else if (homa > 1.9) {
+        level = "早期胰岛素抵抗";
+        color = "orange";
+        advice = "建议增加运动并控制饮食";
+    } 
+    else if (homa > 1.4) {
+        level = "存在胰岛素抵抗风险";
+        color = "goldenrod";
+        advice = "建议注意饮食结构与体重管理";
+    } 
+    else if (homa >= 1.0) {
+        level = "正常";
+        color = "green";
+        advice = "代谢状态良好，继续保持";
+    } 
+    else {
+        level = "胰岛素敏感";
+        color = "blue";
+        advice = "代谢状态优秀";
+    }
+
+    document.getElementById("result").innerHTML =
+        "HOMA-IR = " + homa.toFixed(2) +
+        "<br>状态：" + level +
+        "<br><br>建议：" + advice;
+
+    document.getElementById("result").style.color = color;
+}
+</script>
+
+</body>
+</html>
